@@ -1,0 +1,127 @@
+# Node.js Project Setup
+
+> A plain **Node.js** project, for scripts, CLIs or a backend API. It starts from an empty folder plus `npm init`.
+
+---
+
+## 1. Create the folder and `package.json`
+
+```bash
+mkdir my-node-app
+cd my-node-app
+npm init -y            # -y = accept all defaults
+```
+
+```text
+Wrote to /.../my-node-app/package.json
+```
+
+## 2. Use modern `import` syntax (ES Modules)
+
+Open `package.json` and add `"type": "module"`, plus the scripts below:
+
+```json
+{
+  "name": "my-node-app",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js"
+  }
+}
+```
+
+| Field | Why |
+|---|---|
+| `"type": "module"` | Lets you use `import` / `export` instead of `require` |
+| `"dev"` | `node --watch` restarts the app on file save (built into Node 18.11+, so you don't need `nodemon`) |
+| `"start"` | Runs the app normally |
+
+## 3. Create the entry file
+
+```bash
+mkdir src
+touch src/index.js
+```
+
+```js
+// src/index.js
+console.log("Hello from Node.js");
+```
+
+## 4. Run it
+
+```bash
+npm run dev
+```
+
+```text
+Hello from Node.js
+```
+
+---
+
+## Optional: turn it into an API with Express
+
+```bash
+npm install express
+```
+
+```js
+// src/index.js
+import express from "express";
+
+const app = express();
+app.use(express.json());
+
+app.get("/api/hello", (req, res) => res.json({ message: "hello" }));
+
+app.listen(4000, () => console.log("Server on http://localhost:4000"));
+```
+
+```text
+Server on http://localhost:4000
+GET /api/hello → {"message":"hello"}
+```
+
+> ⚠️ **Avoid port 5000 on macOS.** AirPlay Receiver already uses it, so `localhost:5000` answers `403 Forbidden (AirTunes)` instead of your API.
+
+## Optional: environment variables
+
+```bash
+touch .env
+```
+
+```text
+PORT=4000
+```
+
+```json
+"dev": "node --watch --env-file=.env src/index.js"
+```
+
+> `--env-file` is built into Node 20.6+, so you don't need the `dotenv` package. Read values with `process.env.PORT`.
+
+## `.gitignore`
+
+```text
+node_modules/
+.env
+```
+
+---
+
+## 📁 Final structure
+
+```text
+my-node-app/
+├── node_modules/
+├── src/
+│   └── index.js
+├── .env
+├── .gitignore
+├── package.json
+└── package-lock.json
+```
