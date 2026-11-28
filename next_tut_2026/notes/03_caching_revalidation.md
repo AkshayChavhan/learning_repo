@@ -30,14 +30,35 @@ With cache:     request → stored copy → response    (API called only when ne
 - In a **Server Component**, a `fetch` result can be stored on the server.
 - The next request for the same data reads the stored copy.
 
+### Where caching happens: server and browser
+
+Next.js caches in several layers. Most of them are on the **server**, and one is in the **browser**.
+
+```text
+        BROWSER                                   SERVER (Node.js)
+ ┌─────────────────────┐                ┌──────────────────────────────────────┐
+ │ ④ Router Cache      │   request      │ ③ Full Route Cache (rendered pages)  │
+ │   (pages you already│ ─────────────► │ ② Data Cache (fetch / "use cache")   │
+ │    visited/prefetch)│                │ ① Request Memoization (one request)  │
+ └─────────────────────┘                └──────────────────────────────────────┘
+      client side                                   server side
+```
+
+| # | Cache | Where | What it stores | Lifetime |
+|---|---|---|---|---|
+| ① | **Request Memoization** | Server | Results of the same `fetch` called several times during **one render** | Single request only |
+| ② | **Data Cache** | Server | `fetch` results and `"use cache"` function results | Across requests and users, until revalidated |
+| ③ | **Full Route Cache** | Server | Rendered **HTML + RSC payload** of static routes | Until revalidated or redeployed |
+| ④ | **Router Cache** | **Browser** (memory) | RSC payload of pages you visited or that were prefetched by `<Link>` | Current session. Cleared on refresh |
+
+---
+
 ### Two ways to refresh
 
 | Type | When the data refreshes |
 |---|---|
 | **Time-based** | After N seconds |
 | **On-demand** | Right after a change, such as a form submit |
-
----
 
 ## 🟡 Intermediate
 
@@ -63,9 +84,7 @@ t = 61s   request → cache is stale → API called, cache refreshed
 
 > The first request after the time limit gets the **old** copy, and the refresh runs in the background. This is "stale-while-revalidate".
 
-
-
-The `next: { revalidate: 60 }` option has no effect in a Client Component.
+++**The**++ `next: { revalidate: 60 }` ++**option has no effect in a Client Component.**++
 
 ```jsx
 "use client";
@@ -86,8 +105,6 @@ useEffect(() => {
 - Fetch in a **Server Component** and pass the data down as props. This is the usual approach.
 - Or make the client call your own `route.js`, which fetches with `revalidate: 60` on the server.
 - Or use a client library like **SWR** or **React Query** (for example `dedupingInterval` / `staleTime`), which cache in browser memory.
-
-
 
 ### Caching behavior of `fetch`
 
@@ -187,13 +204,13 @@ const getProducts = unstable_cache(
 
 ## ⚠️ Common Mistakes
 
-| Mistake | Fix |
-|---|---|
-| Expecting `fetch` to be cached in Next.js 15+ without asking for it | Add `cache: "force-cache"` or `next: { revalidate }` |
-| Calling `revalidatePath` during render | Call it in a Server Action or Route Handler |
-| Setting a long `revalidate` for data that changes often | Use a short time, or revalidate on demand after changes |
+| Mistake                                                             | Fix                                                            |
+| ------------------------------------------------------------------- | -------------------------------------------------------------- |
+| Expecting `fetch` to be cached in Next.js 15+ without asking for it | Add `cache: "force-cache"` or `next: { revalidate }`           |
+| Calling `revalidatePath` during render                              | Cal**l it in a Server Action or** Route Handler                |
+| Setting a long `revalidate` for data that changes often             | Use a short time, or revalidate on demand after changes        |
 | Expecting the update to show immediately after a time-based refresh | The first request after the time limit still gets the old copy |
-| Caching user-specific data for everyone | Use `no-store`, or cache per user with a tag or key |
+| Caching user-specific data for everyone                             | Use `no-store`, or cache per user with a tag or key            |
 
 ---
 
