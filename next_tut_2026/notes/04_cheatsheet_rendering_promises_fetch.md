@@ -1,6 +1,6 @@
 # 04: Cheat Sheet: Rendering Strategies, Promises & `fetch` Cache Options
 
-> Three quick-reference tables: **when HTML is made** (SSG, SSR, ISR…), **how promises combine**, and **how `fetch` caches** in Next.js.
+> Three quick-reference tables: **when HTML is made** (SSG, SSR, ISR…), **how promises combine**, and **how** `fetch` **caches** in Next.js.
 
 ---
 
@@ -70,17 +70,17 @@ Build time ───────────────────────
 
 ## 3. 🌐 `fetch` Cache Options (Next.js server)
 
-| Option | Code | Cached? | Refresh | Rendering result |
-|---|---|---|---|---|
-| **No option** (Next 15+) | `fetch(url)` | ❌ No | Every request | Dynamic |
-| **`no-store`** | `fetch(url, { cache: "no-store" })` | ❌ No | Every request | Dynamic (SSR), needs `<Suspense>` with `cacheComponents` |
-| **`force-cache`** | `fetch(url, { cache: "force-cache" })` | ✅ Yes | Only on-demand (tag/path) | Static (SSG) |
-| **`revalidate: N`** | `fetch(url, { next: { revalidate: 60 } })` | ✅ Yes | Every N s (stale-while-revalidate) | ISR |
-| **`revalidate: 0`** | `fetch(url, { next: { revalidate: 0 } })` | ❌ No | Every request | Same as `no-store` |
-| **`revalidate: false`** | `fetch(url, { next: { revalidate: false } })` | ✅ Yes | Never by timer | Same as `force-cache` |
-| **`tags`** | `fetch(url, { next: { tags: ["posts"] } })` | Depends on the other options | On `revalidateTag("posts", "max")` | Adds on-demand refresh |
-| **`revalidate` + `tags`** | `fetch(url, { next: { revalidate: 60, tags: ["posts"] } })` | ✅ Yes | Every 60s **or** on demand | ISR + on-demand |
-| ❌ **Conflict** | `{ cache: "no-store", next: { revalidate: 60 } }` | — | — | Ignored, with a dev warning |
+| Option                    | Code                                                        | Cached?                      | Refresh                            | Rendering result                                         |
+| ------------------------- | ----------------------------------------------------------- | ---------------------------- | ---------------------------------- | -------------------------------------------------------- |
+| **No option** (Next 15+)  | `fetch(url)`                                                | ❌ No                         | Every request                      | Dynamic                                                  |
+| `no-store`                | `fetch(url, { cache: "no-store" })`                         | ❌ No                         | Every request                      | Dynamic (SSR), needs `<Suspense>` with `cacheComponents` |
+| `force-cache`             | `fetch(url, { cache: "force-cache" })`                      | ✅ Yes                        | Only on-demand (tag/path)          | Static (SSG)                                             |
+| `revalidate: N`           | `fetch(url, { next: { revalidate: 60 } })`                  | ✅ Yes                        | Every N s (stale-while-revalidate) | ISR                                                      |
+| `revalidate: 0`           | `fetch(url, { next: { revalidate: 0 } })`                   | ❌ No                         | Every request                      | Same as `no-store`                                       |
+| `revalidate: false`       | `fetch(url, { next: { revalidate: false } })`               | ✅ Yes                        | Never by timer                     | Same as `force-cache`                                    |
+| `tags`                    | `fetch(url, { next: { tags: ["posts"] } })`                 | Depends on the other options | On `revalidateTag("posts", "max")` | Adds on-demand refresh                                   |
+| `revalidate` **+** `tags` | `fetch(url, { next: { revalidate: 60, tags: ["posts"] } })` | ✅ Yes                        | Every 60s **or** on demand         | ISR + on-demand                                          |
+| ❌ **Conflict**            | `{ cache: "no-store", next: { revalidate: 60 } }`           | —                            | —                                  | Ignored, with a dev warning                              |
 
 ### Where `fetch` runs
 

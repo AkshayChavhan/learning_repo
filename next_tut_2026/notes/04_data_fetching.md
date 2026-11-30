@@ -7,16 +7,16 @@
 
 ## 📌 Quick Reference
 
-| Term | One-line definition |
-|---|---|
-| **Cache** | A saved result that later requests reuse instead of calling the source again |
-| **Data Cache** | Server-side store for `fetch` results, shared across requests and users |
-| **Revalidation** | Replacing a cached result with fresh data |
-| **ISR** | Cache for N seconds, then refresh in the background (`revalidate: N`) |
-| **SSG** | Cache at build time and serve it as a static page |
-| **SSR** | Fetch on every request (`no-store`) |
-| **Request memoization** | One render pass makes one real request for identical GET `fetch` calls |
-| **Suspense streaming** | Sections of a page render as their data arrives, instead of waiting for all of it |
+| Term                                      | One-line definition                                                               |
+| ----------------------------------------- | --------------------------------------------------------------------------------- |
+| **Cache**                                 | A saved result that later requests reuse instead of calling the source again      |
+| **Data Cache**                            | Server-side store for `fetch` results, shared across requests and users           |
+| **Revalidation**                          | Replacing a cached result with fresh data                                         |
+| **ISR** (Incremental Static Regeneration) | Cache for N seconds, then refresh in the background (`revalidate: N`)             |
+| **SSG** (Static Site Generation)          | Cache at build time and serve it as a static page                                 |
+| **SSR** (Server-Side Rendering)           | Fetch on every request (`no-store`)                                               |
+| **Request memoization**                   | One render pass makes one real request for identical GET `fetch` calls            |
+| **Suspense streaming**                    | Sections of a page render as their data arrives, instead of waiting for all of it |
 
 ---
 
@@ -68,13 +68,13 @@ export default async function ProductsPage() {
 
 Next.js extends the standard `fetch` with a `cache` option and a `next` option.
 
-| Code | Strategy | Refetches when |
-|---|---|---|
-| `fetch(url, { cache: "force-cache" })` | SSG | Only on redeploy, or when revalidated |
-| `fetch(url, { cache: "no-store" })` | SSR | Every request |
-| `fetch(url, { next: { revalidate: 3600 } })` | ISR | Every 3600 seconds, refreshed in the background |
-| `fetch(url, { next: { tags: ["products"] } })` | On-demand | When `revalidateTag("products")` runs |
-| `fetch(url)` *(no option)* | Depends on version | See the version note below |
+| Code                                           | Strategy                                  | Refetches when                                  |
+| ---------------------------------------------- | ----------------------------------------- | ----------------------------------------------- |
+| `fetch(url, { cache: "force-cache" })`         | **SSG** (Static Site Generation)          | Only on redeploy, or when revalidated           |
+| `fetch(url, { cache: "no-store" })`            | **SSR** (Server-Side Rendering)           | Every request                                   |
+| `fetch(url, { next: { revalidate: 3600 } })`   | **ISR** (Incremental Static Regeneration) | Every 3600 seconds, refreshed in the background |
+| `fetch(url, { next: { tags: ["products"] } })` | On-demand                                 | When `revalidateTag("products")` runs           |
+| `fetch(url)` *(no option)*                     | Depends on version                        | See the version note below                      |
 
 > **Version note:** in **Next.js 14**, `fetch` was cached by default. In **Next.js 15 and later**, a `fetch` with no cache option is **not cached** (it behaves like `no-store`). Add `cache: "force-cache"` to opt in.
 > Source: [Next.js 15 upgrade guide](https://nextjs.org/docs/15/app/guides/upgrading/version-15), [Caching in Next.js (v15)](https://nextjs.org/docs/15/app/guides/caching)
@@ -291,12 +291,12 @@ async function WeatherWidget() {
 
 ### Gotchas
 
-| Gotcha | What happens | Fix |
-|---|---|---|
-| **Lowest `revalidate` wins for the whole route** | Two fetches with `3600` and `60` make the whole route refresh every 60 seconds | Put each fetch in its own async component inside its own `Suspense` boundary |
-| **`cookies()`, `headers()`, `searchParams` opt the route into dynamic rendering** | Even `force-cache` fetches above that line stop being cached | Move the dynamic call into a leaf component |
-| **Memoization is per request** | Users A and B don't share request memoization | Expected. It's only a within-render deduplication |
-| **`revalidateTag` doesn't clear the browser's Router Cache** | A user may see stale data briefly | Call `router.refresh()` on the client after the Server Action |
+| Gotcha                                                                                    | What happens                                                                   | Fix                                                                          |
+| ----------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | ---------------------------------------------------------------------------- |
+| **Lowest** `revalidate` **wins for the whole route**                                      | Two fetches with `3600` and `60` make the whole route refresh every 60 seconds | Put each fetch in its own async component inside its own `Suspense` boundary |
+| `cookies()`**,** `headers()`**,** `searchParams` **opt the route into dynamic rendering** | Even `force-cache` fetches above that line stop being cached                   | Move the dynamic call into a leaf component                                  |
+| **Memoization is per request**                                                            | Users A and B don't share request memoization                                  | Expected. It's only a within-render deduplication                            |
+| `revalidateTag` **doesn't clear the browser's Router Cache**                              | A user may see stale data briefly                                              | Call `router.refresh()` on the client after the Server Action                |
 
 > The "lowest value wins" rule is the documented behavior for the older caching model. The [Route Segment Config docs](https://nextjs.org/docs/15/app/api-reference/file-conventions/route-segment-config) and the [fetch reference](https://nextjs.org/docs/app/api-reference/functions/fetch) both describe it: a fetch with a lower `revalidate` than the route's default lowers the interval for the whole route.
 
@@ -341,9 +341,9 @@ The newer caching model is called **Cache Components**. Under it, `fetch` is unc
 
 - **Server Components** fetch with `await`. No hooks needed.
 - Know the **cache options**: `force-cache`, `no-store`, `revalidate`, and `tags`. In **Next.js 15+**, `fetch` is not cached unless you opt in.
-- Use **`Promise.all`** for independent requests.
+- Use `Promise.all` for independent requests.
 - Use **Suspense** boundaries so slow data doesn't block fast data.
-- Refresh with **`revalidateTag` / `revalidatePath`** in a Server Action, and call `router.refresh()` if the browser needs to update.
+- Refresh with `revalidateTag` **/** `revalidatePath` in a Server Action, and call `router.refresh()` if the browser needs to update.
 
 ---
 
