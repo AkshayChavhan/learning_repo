@@ -17,6 +17,15 @@ export default async function Home() {
         ))}
       </ul>
 
+      <h2>Data Fetching Examples</h2>
+      <ul>
+        <li><Link href="/cache">Caching lab</Link> — revalidate, tags, updateTag, revalidatePath</li>
+        <li><Link href="/static">Static (force-cache)</Link> — SSG with cache: &quot;force-cache&quot;</li>
+        <li><Link href="/dynamic">Dynamic routes</Link> — route-level export const revalidate/dynamic</li>
+        <li><Link href="/memoization">Request memoization</Link> — deduplication in one render</li>
+        <li><Link href="/client-fetching">Client-side & unstable_cache</Link> — SWR + DB caching</li>
+      </ul>
+
       <h2>Route handlers (open in browser)</h2>
       <ul>
         <li><a href="/api/hello">/api/hello</a></li>
