@@ -26,6 +26,15 @@ export default async function Home() {
         <li><Link href="/client-fetching">Client-side & unstable_cache</Link> — SWR + DB caching</li>
       </ul>
 
+      <h2>Navigation Examples</h2>
+      <ul>
+        <li><Link href="/navigation">Navigation</Link> — &lt;Link&gt;, useRouter, hooks</li>
+        <li><Link href="/navigation/links">/navigation/links</Link> — href formats (static, dynamic, query, hash)</li>
+        <li><Link href="/navigation/router">/navigation/router</Link> — useRouter, usePathname, navigation methods</li>
+        <li><Link href="/navigation/search">/navigation/search</Link> — searchParams (server), useSearchParams (client)</li>
+        <li><Link href="/navigation/redirect">/navigation/redirect</Link> — redirect() function</li>
+      </ul>
+
       <h2>Route handlers (open in browser)</h2>
       <ul>
         <li><a href="/api/hello">/api/hello</a></li>
