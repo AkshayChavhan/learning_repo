@@ -35,6 +35,11 @@ export default async function Home() {
         <li><Link href="/navigation/redirect">/navigation/redirect</Link> — redirect() function</li>
       </ul>
 
+      <h2>Server Actions Examples</h2>
+      <ul>
+        <li><Link href="/actions/server-actions">Server Actions</Link> — forms, validation, revalidation, redirect</li>
+      </ul>
+
       <h2>Route handlers (open in browser)</h2>
       <ul>
         <li><a href="/api/hello">/api/hello</a></li>
