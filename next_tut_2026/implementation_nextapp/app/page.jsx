@@ -60,6 +60,11 @@ export default async function Home() {
         <li><Link href="/performance-demo">Performance</Link> — Image optimization, code splitting, ISR vs SSR, Web Vitals monitoring</li>
       </ul>
 
+      <h2>SEO & Meta Tags Examples</h2>
+      <ul>
+        <li><Link href="/seo-demo">SEO & Meta Tags</Link> — Static/dynamic metadata, Open Graph, structured data, rich snippets</li>
+      </ul>
+
       <h2>Route handlers (open in browser)</h2>
       <ul>
         <li><a href="/api/hello">/api/hello</a></li>
