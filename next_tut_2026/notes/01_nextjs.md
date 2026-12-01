@@ -29,6 +29,35 @@ Server Component  →  runs on the server, sends only HTML/result to the browser
 Client Component  →  runs in the browser, handles clicks, state, and effects
 ```
 
+**Pre-rendered HTML** = Next.js builds the full HTML on the server and sends it to the browser instantly — you see content fast.
+
+**Hydration** = Then React "wakes up" only the Client Components (adds event listeners, state) so buttons/forms become interactive.
+
+Server Components = never hydrated (no JS sent).
+
+Client Components = hydrated (JS sent to browser).
+
+## Server vs Client Components — Rendering & Hydration
+
+| Aspect                                                 | 🟢 Server Component | 🔵 Client Component                                                                                                                                          |
+| ------------------------------------------------------ | ------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Renders on server**                                  | ✅ Always            | ✅ (initial HTML only) server renders a first-look snapshot once, so the page shows up fast. From then on, the component lives and re-renders in the browser. |
+| **Runs on client (browser)**                           | ❌ Never             | ✅ Yes                                                                                                                                                        |
+| **HTML sent to browser**                               | ✅ Yes               | ✅ Yes                                                                                                                                                        |
+| **JS bundle sent to browser**                          | ❌ No                | ✅ Yes                                                                                                                                                        |
+| **Hydration**                                          | ❌ Not needed        | ✅ Yes (after HTML loads)                                                                                                                                     |
+| **Can use state/hooks** (`useState`, `useEffect`)      | ❌ No                | ✅ Yes                                                                                                                                                        |
+| **Can access browser APIs** (`window`, `localStorage`) | ❌ No                | ✅ Yes                                                                                                                                                        |
+| **Default in Next.js (App Router)**                    | ✅ Yes               | ❌ No (`"use client"` needed)                                                                                                                                 |
+
+**Flow (both types):**
+
+```text
+Server pre-renders HTML → HTML sent to browser → (Client Component only) JS bundle loads → Hydration on client
+```
+
+**Rule of thumb:** Server Component code *never* leaves the server. Client Component code runs once on the server (for the first HTML) **and again** in the browser (for interactivity).
+
 ### Folders are routes
 
 In the App Router, the folder structure inside `app/` **is** the routing.
@@ -53,15 +82,9 @@ app/
 
 ## 🟡 Intermediate
 
-### Server vs Client Components
-
-| | Server Component (default) | Client Component |
-|---|---|---|
-| Where it runs | Server | Browser |
-| Marked by | Nothing | `"use client"` at the top of the file |
-| Can use `useState`, `useEffect`, `onClick` | ❌ No | ✅ Yes |
-| Can `await` data directly | ✅ Yes | ❌ No |
-| Sends JavaScript to the browser | ❌ No | ✅ Yes |
+|     |     |     |
+| --- | --- | --- |
+|     |     |     |
 
 ```jsx
 // app/counter/page.jsx  (Client Component)
@@ -79,7 +102,7 @@ export default function Counter() {
 
 ### Data fetching in Server Components
 
-A Server Component can be `async` and `await` the data directly. No `useEffect` is needed.
+++**A Server Component can be**++ `async` ++**and**++ `await` ++**the data directly. No**++ `useEffect` ++**is needed.**++
 
 ```jsx
 // app/posts/page.jsx  (Server Component)
@@ -111,6 +134,7 @@ export async function GET() {
 
 ```text
 GET /api/hello  →  {"message":"hello"}
+The api/ folder is only a naming convention, not a requirement.
 ```
 
 ### Dynamic routes
@@ -149,18 +173,79 @@ export default async function PostPage({ params }) {
 
 > **Correction to a common claim:** Pages Router components are not "client only". They are rendered on the server (or at build time), then the browser takes over (hydration).
 
-### How rendering is decided
+### Composition: mixing Server and Client Components
 
-```text
-Server Component (default)
-   │  runs on the server → HTML + serialized data sent to browser
-   ▼
-Client Component ("use client")
-   │  its JavaScript is sent to the browser and runs there (hydrates)
+| Direction | Allowed? |
+|---|---|
+| **Server** imports **Client** | ✅ Yes, directly (the normal case) |
+| **Client** imports **Server** | ❌ It silently becomes client code, and breaks if it uses `fs`, DB, or secrets |
+| **Server** passed into **Client** as `children` or a prop | ✅ Yes (the workaround) |
+
+**Why:** `"use client"` is a boundary. **Everything a client file imports becomes client code** and goes into the JS bundle.
+
+**❌ Client imports Server**
+
+```jsx
+// app/components/Tabs.jsx
+"use client";
+import ServerInfo from "./ServerInfo";   // ServerInfo uses fs → now bundled for the browser
+
+export default function Tabs() {
+  return <ServerInfo />;
+}
 ```
 
-- A `"use client"` file is a **boundary**. Everything it imports also runs on the client.
-- Server Components can render Client Components, but Client Components can't import Server Components directly. They can receive them as `children` or props.
+```text
+Error: Module not found: Can't resolve 'fs'
+```
+
+**✅ Pass it as `children` from a Server parent**
+
+```jsx
+// app/components/Tabs.jsx
+"use client";
+import { useState } from "react";
+
+export default function Tabs({ children }) {      // no import, just a slot
+  const [open, setOpen] = useState(false);
+  return (
+    <div>
+      <button onClick={() => setOpen(!open)}>Toggle</button>
+      {open && children}
+    </div>
+  );
+}
+```
+
+```jsx
+// app/page.jsx  (Server Component, puts the pieces together)
+import Tabs from "./components/Tabs";
+import ServerInfo from "./components/ServerInfo";
+
+export default function Page() {
+  return (
+    <Tabs>
+      <ServerInfo />     {/* rendered on the server, handed to Tabs as finished output */}
+    </Tabs>
+  );
+}
+```
+
+```text
+ SERVER (page.jsx)
+   ├── renders <ServerInfo />  → finished output ─┐
+   └── renders <Tabs> (client)                    │
+                                                  ▼
+ BROWSER
+   Tabs gets `children` = the result, not the code
+   Tabs only decides WHERE / WHEN to show it
+```
+
+- **Import** = you bring in the component's **code**, which then has to run in the browser.
+- **`children` / props** = you pass in its **rendered output**. The server already ran it.
+- Any prop works, not just `children`: `<Layout sidebar={<ServerSidebar />} />`.
+
+> **Rule of thumb:** Server → Client: import freely. Client → Server: never import. Compose through `children` or props from a Server parent.
 
 ### Where to put the `"use client"` line
 
@@ -182,6 +267,7 @@ import { useState } from "react";
 | Forgetting that `params` is a Promise (Next.js 15+) | `const { id } = await params;` |
 | Putting `page.jsx` directly in a folder that should be a route | Create a folder for each route segment |
 | Adding `"use client"` to every file | Keep components on the server unless they need interactivity |
+| Importing a Server Component inside a Client Component | Pass it as `children` or a prop from a Server parent |
 
 ---
 
@@ -195,6 +281,7 @@ import { useState } from "react";
 | What does `"use client"` do? | Marks a file as a Client Component, which runs in the browser and can use state, effects, and event handlers. |
 | How do you create an API route? | Add a `route.js` file and export functions named after HTTP methods, like `GET`. |
 | How do dynamic routes work? | A bracketed folder name like `[id]` matches any value. The value is available in `params`. |
+| Can a Client Component use a Server Component? | Not by importing it. A Server parent passes it in as `children` or a prop, already rendered. |
 
 ---
 
