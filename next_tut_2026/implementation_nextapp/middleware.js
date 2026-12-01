@@ -7,7 +7,7 @@ export function middleware(request) {
   const pathname = request.nextUrl.pathname;
 
   // ========================================
-  // 1. AUTH CHECK: Protect /dashboard and /admin routes
+  // 1. AUTH CHECK: Middleware demo routes
   // ========================================
   if (pathname.startsWith('/middleware-demo/dashboard') || pathname.startsWith('/middleware-demo/admin')) {
     const token = request.cookies.get('demo-token')?.value;
@@ -26,6 +26,23 @@ export function middleware(request) {
     if (pathname.startsWith('/middleware-demo/admin') && role !== 'admin') {
       return NextResponse.redirect(new URL('/middleware-demo/unauthorized', request.url));
     }
+  }
+
+  // ========================================
+  // 1b. AUTH CHECK: Authentication demo routes
+  // ========================================
+  if (pathname.startsWith('/auth-demo/dashboard') || pathname.startsWith('/auth-demo/admin')) {
+    const token = request.cookies.get('token')?.value;
+
+    if (!token) {
+      // No token? Redirect to login
+      const loginUrl = new URL('/auth-demo/login', request.url);
+      loginUrl.searchParams.set('from', pathname);
+      return NextResponse.redirect(loginUrl);
+    }
+
+    // Note: Role checking is done in the page itself, not middleware
+    // Middleware is fast, so we only check token existence here
   }
 
   // ========================================
@@ -54,9 +71,12 @@ export function middleware(request) {
 // Config: Which routes should trigger middleware?
 export const config = {
   matcher: [
-    // Protect these routes
+    // Middleware demo routes
     '/middleware-demo/dashboard/:path*',
     '/middleware-demo/admin/:path*',
     '/middleware-demo/old-page',
+    // Authentication demo routes
+    '/auth-demo/dashboard/:path*',
+    '/auth-demo/admin/:path*',
   ],
 };

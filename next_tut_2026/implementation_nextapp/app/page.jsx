@@ -50,6 +50,11 @@ export default async function Home() {
         <li><Link href="/middleware-demo">Middleware</Link> — auth checks, redirects, headers, role-based access</li>
       </ul>
 
+      <h2>Authentication Examples</h2>
+      <ul>
+        <li><Link href="/auth-demo">Authentication</Link> — JWT tokens, login/logout, role-based access, token verification</li>
+      </ul>
+
       <h2>Route handlers (open in browser)</h2>
       <ul>
         <li><a href="/api/hello">/api/hello</a></li>
