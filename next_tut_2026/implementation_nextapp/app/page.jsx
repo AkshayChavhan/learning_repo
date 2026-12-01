@@ -40,6 +40,11 @@ export default async function Home() {
         <li><Link href="/actions/server-actions">Server Actions</Link> — forms, validation, revalidation, redirect</li>
       </ul>
 
+      <h2>Error Handling Examples</h2>
+      <ul>
+        <li><Link href="/error-demo">Error Handling</Link> — error.jsx, not-found.jsx, try/catch</li>
+      </ul>
+
       <h2>Route handlers (open in browser)</h2>
       <ul>
         <li><a href="/api/hello">/api/hello</a></li>
