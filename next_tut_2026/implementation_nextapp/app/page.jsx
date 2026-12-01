@@ -45,6 +45,11 @@ export default async function Home() {
         <li><Link href="/error-demo">Error Handling</Link> — error.jsx, not-found.jsx, try/catch</li>
       </ul>
 
+      <h2>Middleware Examples</h2>
+      <ul>
+        <li><Link href="/middleware-demo">Middleware</Link> — auth checks, redirects, headers, role-based access</li>
+      </ul>
+
       <h2>Route handlers (open in browser)</h2>
       <ul>
         <li><a href="/api/hello">/api/hello</a></li>
