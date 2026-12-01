@@ -55,6 +55,11 @@ export default async function Home() {
         <li><Link href="/auth-demo">Authentication</Link> — JWT tokens, login/logout, role-based access, token verification</li>
       </ul>
 
+      <h2>Performance Examples</h2>
+      <ul>
+        <li><Link href="/performance-demo">Performance</Link> — Image optimization, code splitting, ISR vs SSR, Web Vitals monitoring</li>
+      </ul>
+
       <h2>Route handlers (open in browser)</h2>
       <ul>
         <li><a href="/api/hello">/api/hello</a></li>
