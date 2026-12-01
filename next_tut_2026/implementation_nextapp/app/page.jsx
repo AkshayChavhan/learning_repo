@@ -50,6 +50,21 @@ export default async function Home() {
         <li><Link href="/middleware-demo">Middleware</Link> — auth checks, redirects, headers, role-based access</li>
       </ul>
 
+      <h2>Authentication Examples</h2>
+      <ul>
+        <li><Link href="/auth-demo">Authentication</Link> — JWT tokens, login/logout, role-based access, token verification</li>
+      </ul>
+
+      <h2>Performance Examples</h2>
+      <ul>
+        <li><Link href="/performance-demo">Performance</Link> — Image optimization, code splitting, ISR vs SSR, Web Vitals monitoring</li>
+      </ul>
+
+      <h2>SEO & Meta Tags Examples</h2>
+      <ul>
+        <li><Link href="/seo-demo">SEO & Meta Tags</Link> — Static/dynamic metadata, Open Graph, structured data, rich snippets</li>
+      </ul>
+
       <h2>Route handlers (open in browser)</h2>
       <ul>
         <li><a href="/api/hello">/api/hello</a></li>
