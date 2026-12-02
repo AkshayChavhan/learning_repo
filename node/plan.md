@@ -57,9 +57,9 @@ and running TypeScript directly. Use the current **LTS** version.
 - [x] Watching files, `fs.glob`
 
 ### 8. Events (tut08)
-- [ ] `EventEmitter`: `on`, `once`, `emit`, `off`
-- [ ] Building your own emitter class
-- [ ] Error events & memory-leak warnings
+- [x] `EventEmitter`: `on`, `once`, `emit`, `off`
+- [x] Building your own emitter class
+- [x] Error events & memory-leak warnings
 
 ### 9. Buffers (tut09)
 - [ ] What binary data is & why Buffers exist
