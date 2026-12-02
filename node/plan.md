@@ -45,48 +45,48 @@ and running TypeScript directly. Use the current **LTS** version.
 - [x] Blocking the event loop & how to avoid it
 
 ### 6. Async Patterns (tut06)
-- [ ] Callbacks (error-first) → Promises → `async/await`
-- [ ] `util.promisify`, `Promise.all` / `allSettled` / `race`
-- [ ] `AbortController` & timeouts
-- [ ] Error handling in async code
+- [x] Callbacks (error-first) → Promises → `async/await`
+- [x] `util.promisify`, `Promise.all` / `allSettled` / `race`
+- [x] `AbortController` & timeouts
+- [x] Error handling in async code
 
 ### 7. File System & Path (tut07)
-- [ ] `fs/promises`: read, write, append, mkdir, readdir, stat, rm
-- [ ] Sync vs callback vs promise APIs — when to use which
-- [ ] `path` (`join`, `resolve`, `extname`), `os`
-- [ ] Watching files, `fs.glob`
+- [x] `fs/promises`: read, write, append, mkdir, readdir, stat, rm
+- [x] Sync vs callback vs promise APIs — when to use which
+- [x] `path` (`join`, `resolve`, `extname`), `os`
+- [x] Watching files, `fs.glob`
 
 ### 8. Events (tut08)
-- [ ] `EventEmitter`: `on`, `once`, `emit`, `off`
-- [ ] Building your own emitter class
-- [ ] Error events & memory-leak warnings
+- [x] `EventEmitter`: `on`, `once`, `emit`, `off`
+- [x] Building your own emitter class
+- [x] Error events & memory-leak warnings
 
 ### 9. Buffers (tut09)
-- [ ] What binary data is & why Buffers exist
-- [ ] Creating, encoding (`utf8`, `base64`, `hex`), slicing
+- [x] What binary data is & why Buffers exist
+- [x] Creating, encoding (`utf8`, `base64`, `hex`), slicing
 
 ### 10. Streams (tut10)
-- [ ] Readable, Writable, Duplex, Transform
-- [ ] `pipeline()` & backpressure
-- [ ] Streaming big files vs reading them whole
+- [x] Readable, Writable, Duplex, Transform
+- [x] `pipeline()` & backpressure
+- [x] Streaming big files vs reading them whole
 
 ### 11. The `http` Module (tut11)
-- [ ] Raw HTTP server: `req`, `res`, status codes, headers
-- [ ] Routing by hand, parsing JSON bodies
-- [ ] Built-in `fetch` as a client
+- [x] Raw HTTP server: `req`, `res`, status codes, headers
+- [x] Routing by hand, parsing JSON bodies
+- [x] Built-in `fetch` as a client
 
 ---
 
 ## 🟡 PART 3 — BUILDING APIs
 
 ### 12. Express Basics (tut12)
-- [ ] App, routes, `req.params` / `query` / `body`
-- [ ] `express.Router`, project structure (routes → controllers → services)
+- [x] App, routes, `req.params` / `query` / `body`
+- [x] `express.Router`, project structure (routes → controllers → services)
 
 ### 13. Middleware (tut13)
-- [ ] How middleware works (`req, res, next`)
-- [ ] Built-in, third-party & custom middleware
-- [ ] Order of middleware & error-handling middleware
+- [x] How middleware works (`req, res, next`)
+- [x] Built-in, third-party & custom middleware
+- [x] Order of middleware & error-handling middleware
 
 ### 14. REST API Design & Validation (tut14)
 - [ ] REST conventions, status codes, pagination

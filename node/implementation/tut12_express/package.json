@@ -1,0 +1,17 @@
+{
+  "name": "tut12-express",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node 00_server.js",
+    "dev": "node --watch 00_server.js",
+    "project": "node --watch 09_project/src/server.js"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "express4": "npm:express@^4.22.3"
+  },
+  "devDependencies": {
+    "autocannon": "^8.0.0"
+  }
+}
