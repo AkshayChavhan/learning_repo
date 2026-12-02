@@ -84,9 +84,9 @@ and running TypeScript directly. Use the current **LTS** version.
 - [x] `express.Router`, project structure (routes → controllers → services)
 
 ### 13. Middleware (tut13)
-- [ ] How middleware works (`req, res, next`)
-- [ ] Built-in, third-party & custom middleware
-- [ ] Order of middleware & error-handling middleware
+- [x] How middleware works (`req, res, next`)
+- [x] Built-in, third-party & custom middleware
+- [x] Order of middleware & error-handling middleware
 
 ### 14. REST API Design & Validation (tut14)
 - [ ] REST conventions, status codes, pagination
