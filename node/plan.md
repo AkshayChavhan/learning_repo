@@ -51,10 +51,10 @@ and running TypeScript directly. Use the current **LTS** version.
 - [x] Error handling in async code
 
 ### 7. File System & Path (tut07)
-- [ ] `fs/promises`: read, write, append, mkdir, readdir, stat, rm
-- [ ] Sync vs callback vs promise APIs — when to use which
-- [ ] `path` (`join`, `resolve`, `extname`), `os`
-- [ ] Watching files, `fs.glob`
+- [x] `fs/promises`: read, write, append, mkdir, readdir, stat, rm
+- [x] Sync vs callback vs promise APIs — when to use which
+- [x] `path` (`join`, `resolve`, `extname`), `os`
+- [x] Watching files, `fs.glob`
 
 ### 8. Events (tut08)
 - [ ] `EventEmitter`: `on`, `once`, `emit`, `off`
