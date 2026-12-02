@@ -62,8 +62,8 @@ and running TypeScript directly. Use the current **LTS** version.
 - [x] Error events & memory-leak warnings
 
 ### 9. Buffers (tut09)
-- [ ] What binary data is & why Buffers exist
-- [ ] Creating, encoding (`utf8`, `base64`, `hex`), slicing
+- [x] What binary data is & why Buffers exist
+- [x] Creating, encoding (`utf8`, `base64`, `hex`), slicing
 
 ### 10. Streams (tut10)
 - [ ] Readable, Writable, Duplex, Transform
