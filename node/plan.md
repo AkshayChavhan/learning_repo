@@ -80,8 +80,8 @@ and running TypeScript directly. Use the current **LTS** version.
 ## 🟡 PART 3 — BUILDING APIs
 
 ### 12. Express Basics (tut12)
-- [ ] App, routes, `req.params` / `query` / `body`
-- [ ] `express.Router`, project structure (routes → controllers → services)
+- [x] App, routes, `req.params` / `query` / `body`
+- [x] `express.Router`, project structure (routes → controllers → services)
 
 ### 13. Middleware (tut13)
 - [ ] How middleware works (`req, res, next`)
