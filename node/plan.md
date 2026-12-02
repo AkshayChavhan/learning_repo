@@ -71,9 +71,9 @@ and running TypeScript directly. Use the current **LTS** version.
 - [x] Streaming big files vs reading them whole
 
 ### 11. The `http` Module (tut11)
-- [ ] Raw HTTP server: `req`, `res`, status codes, headers
-- [ ] Routing by hand, parsing JSON bodies
-- [ ] Built-in `fetch` as a client
+- [x] Raw HTTP server: `req`, `res`, status codes, headers
+- [x] Routing by hand, parsing JSON bodies
+- [x] Built-in `fetch` as a client
 
 ---
 
