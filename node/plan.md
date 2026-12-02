@@ -24,10 +24,10 @@ and running TypeScript directly. Use the current **LTS** version.
 - [x] npm scripts, `node_modules`, global vs local installs
 
 ### 3. Modules: CommonJS vs ES Modules (tut03)
-- [ ] `require` / `module.exports` vs `import` / `export`
-- [ ] `"type": "module"`, `.mjs` / `.cjs`
-- [ ] `node:` prefix, `import.meta.dirname` vs `__dirname`
-- [ ] Module caching, `require(esm)`, dynamic `import()`
+- [x] `require` / `module.exports` vs `import` / `export`
+- [x] `"type": "module"`, `.mjs` / `.cjs`
+- [x] `node:` prefix, `import.meta.dirname` vs `__dirname`
+- [x] Module caching, `require(esm)`, dynamic `import()`
 
 ### 4. Globals & `process` (tut04)
 - [ ] `globalThis`, `process`, `console`, timers
