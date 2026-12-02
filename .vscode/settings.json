@@ -9,7 +9,7 @@
   //
   // To switch projects: Ctrl+Shift+P -> "Python: Select Interpreter" -> pick the
   // venv sitting next to the code you are running, or edit the path below.
-  "python.defaultInterpreterPath": "${workspaceFolder}/python_tut_2026/05_python_genai/10_LANGCHAIN_BASIC2EXPERT/02_handOnWork/myenv/bin/python",
+  "python.defaultInterpreterPath": "${workspaceFolder}/10_python_tut_2026/05_python_genai/11_LANGCHAIN_BASIC2EXPERT/02_handOnWork/myenv/bin/python",
 
   // Pylance resolves imports from the SELECTED interpreter, and
   // defaultInterpreterPath above only applies until you pick one — after that
@@ -25,22 +25,21 @@
   // dotenv, bs4, langchain_groq and friends even though they are all installed.
   // Recreating the venv on a different Python means updating this path too.
   "python.analysis.extraPaths": [
-    "${workspaceFolder}/python_tut_2026/05_python_genai/10_LANGCHAIN_BASIC2EXPERT/02_handOnWork/myenv/lib/python3.11/site-packages",
-    "${workspaceFolder}/python_tut_2026/05_python_genai/10_LANGCHAIN_BASIC2EXPERT/02_handOnWork"
+    "${workspaceFolder}/10_python_tut_2026/05_python_genai/11_LANGCHAIN_BASIC2EXPERT/02_handOnWork/myenv/lib/python3.11/site-packages",
+    "${workspaceFolder}/10_python_tut_2026/05_python_genai/11_LANGCHAIN_BASIC2EXPERT/02_handOnWork"
   ],
 
   // Where the Python extension looks when listing interpreters, so every
   // project venv shows up in the Select Interpreter list.
   "python.venvFolders": [
-    "python_tut_2026/05_python_genai/01_prompt_serialization",
-    "python_tut_2026/05_python_genai/04_build_Ai_Agent_agentic_workflow",
-    "python_tut_2026/05_python_genai/05_building_chat_with_rag/rag",
-    "python_tut_2026/05_python_genai/06_scalable_rag_with_async_queu_distributed_workers/02_rag_queue",
-    "python_tut_2026/05_python_genai/07_sending_media_to_llm",
-    "python_tut_2026/05_python_genai/08_lang_graph",
-    "python_tut_2026/05_python_genai/09_langgraph_checkpoints",
-    "python_tut_2026/05_python_genai/10_LANGCHAIN_BASIC2EXPERT/02_handOnWork",
-    "python_tut_2026/05_python_genai/11_RAG_BASICS/02"
+    "10_python_tut_2026/05_python_genai/01_prompt_serialization",
+    "10_python_tut_2026/05_python_genai/04_build_Ai_Agent_agentic_workflow",
+    "10_python_tut_2026/05_python_genai/05_building_chat_with_rag/rag",
+    "10_python_tut_2026/05_python_genai/06_scalable_rag_with_async_queu_distributed_workers/02_rag_queue",
+    "10_python_tut_2026/05_python_genai/07_sending_media_to_llm",
+    "10_python_tut_2026/05_python_genai/08_lang_graph",
+    "10_python_tut_2026/05_python_genai/09_langgraph_checkpoints",
+    "10_python_tut_2026/05_python_genai/11_LANGCHAIN_BASIC2EXPERT/02_handOnWork"
   ],
 
   // load_config() in llm_client.py opens "config.json" by RELATIVE path, so a

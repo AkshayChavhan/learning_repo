@@ -2,7 +2,7 @@
 
 ### 🎯 Personal, topic-by-topic learning repo
 
-🐍 **Python** (incl. 🤖 GenAI/LLM work) · 🟨 **JavaScript** · 📄 reference PDFs for ⚛️ **React**, ▲ **Next.js**, 🐳 **Docker**, and 🎨 **HTML/CSS**
+🐍 **Python** (incl. 🤖 GenAI/LLM work) · 🟨 **JavaScript** · 🟩 **Node.js** · ⚛️ **React** · ▲ **Next.js** · 🟪 **Redux** · 🗄️ **SQL/MongoDB** · 🐳 **Docker** · 🎨 **HTML/CSS**
 
 > 🛠️ **Setting up on a new machine?** → [ENVIRONMENT.md](ENVIRONMENT.md) has every
 > 🔑 **API key**, where each `.env` goes, and a ⚡ **one-command bootstrap**.
@@ -16,22 +16,29 @@
 
 ### 🟦 Top-level folders
 
+Folders are numbered in **learning order**.
+
 | Folder | Contents |
 |---|---|
-| 🐍 [python_tut_2026/](python_tut_2026/) | Python basics → GenAI. 🔥 **The only folder with runnable projects** |
-| 🟨 [javascript_tut_2026/](javascript_tut_2026/) | JS notes + [plan.md](javascript_tut_2026/plan.md) (**9** notes so far) |
-| ⚛️ [react_tut_2026/](react_tut_2026/) | **28** reference PDFs (hooks, router, performance) |
-| ▲ [next_tut_2026/](next_tut_2026/) | **10** reference PDFs (routing, server actions, middleware) |
-| 🐳 [docker_tut_2026/](docker_tut_2026/) | **5** reference PDFs |
-| 🎨 [html_css_tut_2026/](html_css_tut_2026/) | **5** reference PDFs + cheatsheets |
+| 🧭 [00_overview/](00_overview/) | One overview page per stack (HTML/CSS, JS, React, Next.js, Python, DB, Docker, system design) |
+| 🎨 [01_html_css_tut_2026/](01_html_css_tut_2026/) | **5** reference PDFs + Flexbox/Grid/positioning notes and playgrounds |
+| 🟨 [02_javascript_tut_2026/](02_javascript_tut_2026/) | JS notes + [plan.md](02_javascript_tut_2026/plan.md) (**13** notes so far) |
+| 🟩 [03_node_tut_2026/](03_node_tut_2026/) | Node.js [plan.md](03_node_tut_2026/plan.md) (25 topics), notes, and **runnable demos** per topic in `implementation/` |
+| ⚛️ [04_react_tut_2026/](04_react_tut_2026/) | **13** notes + **28** reference PDFs (hooks, router, performance) |
+| ▲ [05_next_tut_2026/](05_next_tut_2026/) | **12** notes + **10** reference PDFs + a demo app in `implementation_nextapp/` |
+| 🟪 [06_redux/](06_redux/) | Redux [plan.md](06_redux/plan.md), notes, and an interview crash course with a Next.js + Redux example (`short_notes/`) |
+| 🛠️ [07_setup/](07_setup/) | One README per stack with the commands to create and run a project |
+| 🗄️ [08_database/](08_database/) | SQL (8 lessons) and MongoDB (6 lessons) |
+| 🐳 [09_docker_tut_2026/](09_docker_tut_2026/) | **5** reference PDFs |
+| 🐍 [10_python_tut_2026/](10_python_tut_2026/) | Python basics → GenAI. 🔥 Runnable GenAI projects |
+| 🏗️ [system_design/](system_design/) | System design notes |
 | ⚙️ [scripts/](scripts/) | `setup_env.sh` — writes every `.env` from **one key** |
 
-### 🔎 Inside `python_tut_2026/`
+### 🔎 Inside `10_python_tut_2026/`
 
 | Folder | Contents |
 |---|---|
-| 🧱 `01_python_basics/` | One folder per topic, variables → async → GIL |
-| 🧪 `02_python_basics/` | Scratch / practice |
+| 🧪 `02_python_basics/` | Small practice scripts (running Python, variables, types) |
 | 📝 `03_notes_python/` | **31** written notes, `tutNN_<topic>.md` |
 | 📄 `04_pdf_python_2026/` | Reference PDFs |
 | 🚀 `05_python_genai/` | 🔥 **The runnable projects** — see below |
@@ -44,17 +51,16 @@
 
 | # | Project | 🔑 Needs | 🧰 Services |
 |---|---|---|---|
-| 01 | [prompt_serialization](python_tut_2026/05_python_genai/01_prompt_serialization/) | 🟢 OpenAI + Gemini keys | — |
-| 02 | [local_LLM_Deployment](python_tut_2026/05_python_genai/02_local_LLM_Deployment/) | — | 🦙 Ollama |
-| 03 | [run_LLM_via_hugging_face](python_tut_2026/05_python_genai/03_run_LLM_via_hugging_face/) | — | 🦙 Ollama / 🤗 HF |
-| 04 | [build_Ai_Agent_agentic_workflow](python_tut_2026/05_python_genai/04_build_Ai_Agent_agentic_workflow/) | — | 🦙 Ollama |
-| 05 | [building_chat_with_rag](python_tut_2026/05_python_genai/05_building_chat_with_rag/rag/) | 🟢 OpenAI key | 🔷 Qdrant |
-| 06 | [scalable_rag_with_async_queue](python_tut_2026/05_python_genai/06_scalable_rag_with_async_queu_distributed_workers/02_rag_queue/) | 🟢 OpenAI key | 🔷 Qdrant + 🟥 Valkey |
-| 07 | [sending_media_to_llm](python_tut_2026/05_python_genai/07_sending_media_to_llm/) | 🟢 OpenAI key | — |
-| 08 | [lang_graph](python_tut_2026/05_python_genai/08_lang_graph/) | 🟢 OpenAI key | — |
-| 09 | [langgraph_checkpoints](python_tut_2026/05_python_genai/09_langgraph_checkpoints/) | 🟢 OpenAI key | 🍃 MongoDB |
-| 10 | [LANGCHAIN_BASIC2EXPERT](python_tut_2026/05_python_genai/10_LANGCHAIN_BASIC2EXPERT/02_handOnWork/) | 🟢 OpenAI + Google + Anthropic | — |
-| 11 | [RAG_BASICS](python_tut_2026/05_python_genai/11_RAG_BASICS/02/) | ⚪ none yet | — |
+| 01 | [prompt_serialization](10_python_tut_2026/05_python_genai/01_prompt_serialization/) | 🟢 OpenAI + Gemini keys | — |
+| 02 | [local_LLM_Deployment](10_python_tut_2026/05_python_genai/02_local_LLM_Deployment/) | — | 🦙 Ollama |
+| 03 | [run_LLM_via_hugging_face](10_python_tut_2026/05_python_genai/03_run_LLM_via_hugging_face/) | — | 🦙 Ollama / 🤗 HF |
+| 04 | [build_Ai_Agent_agentic_workflow](10_python_tut_2026/05_python_genai/04_build_Ai_Agent_agentic_workflow/) | — | 🦙 Ollama |
+| 05 | [building_chat_with_rag](10_python_tut_2026/05_python_genai/05_building_chat_with_rag/rag/) | 🟢 OpenAI key | 🔷 Qdrant |
+| 06 | [scalable_rag_with_async_queue](10_python_tut_2026/05_python_genai/06_scalable_rag_with_async_queu_distributed_workers/02_rag_queue/) | 🟢 OpenAI key | 🔷 Qdrant + 🟥 Valkey |
+| 07 | [sending_media_to_llm](10_python_tut_2026/05_python_genai/07_sending_media_to_llm/) | 🟢 OpenAI key | — |
+| 08 | [lang_graph](10_python_tut_2026/05_python_genai/08_lang_graph/) | 🟢 OpenAI key | — |
+| 09 | [langgraph_checkpoints](10_python_tut_2026/05_python_genai/09_langgraph_checkpoints/) | 🟢 OpenAI key | 🍃 MongoDB |
+| 11 | [LANGCHAIN_BASIC2EXPERT](10_python_tut_2026/05_python_genai/11_LANGCHAIN_BASIC2EXPERT/02_handOnWork/) | 🟢 OpenAI + Google + Anthropic | — |
 
 ---
 
@@ -68,7 +74,7 @@ export OPENAI_API_KEY='sk-proj-...'
 ./scripts/setup_env.sh                 # writes all 7 .env files
 
 # then, per project:
-cd python_tut_2026/05_python_genai/08_lang_graph
+cd 10_python_tut_2026/05_python_genai/08_lang_graph
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python chat.py
@@ -89,16 +95,18 @@ python chat.py
 
 ### 🏷️ Naming & locations
 
+- 🔢 **Top-level folders** are `NN_<topic>` (e.g. `03_node_tut_2026/`), numbered in learning order.
 - 📝 **Notes** are named `tutNN_<topic>.md`. They live in
-  `javascript_tut_2026/notes_javascript/` and `python_tut_2026/03_notes_python/`
-  (Python's folder carries the `03_` ordering prefix).
-- 🧪 **Runnable code** lives in `<lang>_tut_2026/<lang>_basics/` or, for GenAI, in
-  its own numbered project folder.
-- 📌 **Master topic list:** `javascript_tut_2026/plan.md`. Python has no `plan.md` yet.
+  `02_javascript_tut_2026/notes_javascript/`, `03_node_tut_2026/notes/`, `06_redux/notes/`
+  and `10_python_tut_2026/03_notes_python/`.
+- 🧪 **Runnable code** lives in `03_node_tut_2026/implementation/tutNN_<topic>/`,
+  `10_python_tut_2026/02_python_basics/`, or, for GenAI, its own numbered project folder.
+- 📌 **Master topic lists:** `02_javascript_tut_2026/plan.md`, `03_node_tut_2026/plan.md`,
+  `06_redux/plan.md`. Python has no `plan.md` yet.
 
 ### 🌿 Branches
 
-- 🔀 Work happens on a **dated working branch** (currently `august`), which
+- 🔀 Work happens on a **monthly working branch** (currently `december-learn`), which
   merges to `main` by PR.
 - 🗄️ `javascript` and `python` are older per-language branches.
 - ❌ **Never commit directly to `main`.**

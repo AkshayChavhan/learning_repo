@@ -1,0 +1,1 @@
+/Users/rtlecl910010/Desktop/Projects/Project/learning_repo/10_python_tut_2026/05_python_genai/11_LANGCHAIN_BASIC2EXPERT/03_short_project_ticket_analyser
