@@ -18,10 +18,10 @@ and running TypeScript directly. Use the current **LTS** version.
 - [x] What Node is good / bad at
 
 ### 2. Running Node & npm (tut02)
-- [ ] `node file.js`, REPL, `--watch`, `--env-file`
-- [ ] `npm`, `npx`, `package.json`, `package-lock.json`
-- [ ] Semantic versioning (`^`, `~`), `dependencies` vs `devDependencies`
-- [ ] npm scripts, `node_modules`, global vs local installs
+- [x] `node file.js`, REPL, `--watch`, `--env-file`
+- [x] `npm`, `npx`, `package.json`, `package-lock.json`
+- [x] Semantic versioning (`^`, `~`), `dependencies` vs `devDependencies`
+- [x] npm scripts, `node_modules`, global vs local installs
 
 ### 3. Modules: CommonJS vs ES Modules (tut03)
 - [ ] `require` / `module.exports` vs `import` / `export`

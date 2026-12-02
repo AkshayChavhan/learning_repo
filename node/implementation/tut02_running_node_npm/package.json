@@ -1,0 +1,26 @@
+{
+  "name": "tut02_running_node_npm",
+  "version": "1.0.0",
+  "description": "tut02 demo: running Node & npm basics",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js",
+    "dev": "node --watch app.js",
+    "semver": "node semver_demo.js",
+    "env": "node --env-file=.env env_demo.js",
+    "prestart": "echo '[prestart] checking things before start...'",
+    "poststart": "echo '[poststart] done.'",
+    "range": "semver -r '^1.11.0' 1.10.0 1.11.5 1.20.0 2.0.0"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "dayjs": "^1.11.23",
+    "debug": "^4.4.3"
+  },
+  "devDependencies": {
+    "semver": "^7.8.6"
+  }
+}
