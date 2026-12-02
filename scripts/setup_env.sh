@@ -23,7 +23,7 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-GENAI="$REPO_ROOT/python_tut_2026/05_python_genai"
+GENAI="$REPO_ROOT/10_python_tut_2026/05_python_genai"
 
 FORCE=0
 DRY_RUN=0
@@ -144,7 +144,7 @@ write_env() {
     written=$((written + 1))
 }
 
-echo "Writing .env files under python_tut_2026/05_python_genai/"
+echo "Writing .env files under 10_python_tut_2026/05_python_genai/"
 [[ $DRY_RUN -eq 1 ]] && echo "(dry run - nothing will be written)"
 echo
 
@@ -154,7 +154,7 @@ write_env "06_scalable_rag_with_async_queu_distributed_workers/02_rag_queue" OPE
 write_env "07_sending_media_to_llm"                                  OPENAI_API_KEY
 write_env "08_lang_graph"                                            OPENAI_API_KEY
 write_env "09_langgraph_checkpoints"                                 OPENAI_API_KEY
-write_env "10_LANGCHAIN_BASIC2EXPERT/02_handOnWork"                  OPENAI_API_KEY GOOGLE_API_KEY ANTHROPIC_API_KEY GROQ_API_KEY
+write_env "11_LANGCHAIN_BASIC2EXPERT/02_handOnWork"                  OPENAI_API_KEY GOOGLE_API_KEY ANTHROPIC_API_KEY GROQ_API_KEY
 
 echo
 echo "done: $written written, $skipped skipped, $missing_dir missing"

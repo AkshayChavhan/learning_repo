@@ -56,8 +56,8 @@ recovers the password.
 
 | Place | How hashing is used |
 |---|---|
-| Python `dict` / `set` → [tut13](python_tut_2026/03_notes_python/tut13_dictionaries.md), [tut12](python_tut_2026/03_notes_python/tut12_sets.md) | key is hashed → O(1) lookup. That's why keys must be **hashable** (immutable) |
-| Git internals → [212](python_tut_2026/05_python_genai/13_udemy_learn/01_full_stack_generative_and_agentic_ai_with_python/05_git/212_gitInternalWorkingAndConfigs.md) | every commit id is a **SHA-1** of content + parent hash → history is tamper-evident |
+| Python `dict` / `set` → [tut13](10_python_tut_2026/03_notes_python/tut13_dictionaries.md), [tut12](10_python_tut_2026/03_notes_python/tut12_sets.md) | key is hashed → O(1) lookup. That's why keys must be **hashable** (immutable) |
+| Git internals → [212](10_python_tut_2026/05_python_genai/13_udemy_learn/01_full_stack_generative_and_agentic_ai_with_python/05_git/212_gitInternalWorkingAndConfigs.md) | every commit id is a **SHA-1** of content + parent hash → history is tamper-evident |
 | URL shortener → [system design](system_design/youtube/kodekloud/01_SystemDesignInterviewPrepForBeginners.md) | hash the long URL, take 7 chars → short code; **collisions** are the gotcha |
 | File downloads / integrity | site publishes SHA-256; you hash your copy; equal → not tampered |
 | Password storage | store `hash(password)`, never the password; leaked DB reveals nothing usable |
@@ -223,7 +223,7 @@ Examples: Cloudflare, AWS CloudFront, Akamai, Fastly.
 | Place | How it's used |
 |---|---|
 | URL shortener read path → [system design](system_design/youtube/kodekloud/01_SystemDesignInterviewPrepForBeginners.md) | cache layers: Redis → in-process → **CDN** for the hot-key redirect |
-| Docker orchestration → [243](python_tut_2026/05_python_genai/13_udemy_learn/01_full_stack_generative_and_agentic_ai_with_python/06_docker/243_introToDockerOrchestrationAndWhyItsCrucialForProduction.md) | listed with load balancing as production infra |
+| Docker orchestration → [243](10_python_tut_2026/05_python_genai/13_udemy_learn/01_full_stack_generative_and_agentic_ai_with_python/06_docker/243_introToDockerOrchestrationAndWhyItsCrucialForProduction.md) | listed with load balancing as production infra |
 
 ### Gotchas
 
@@ -297,7 +297,7 @@ They overlap (nginx can be all three). Typical chain:
 | Place | How it's used |
 |---|---|
 | Rate limiter → [system design, Problem 2](system_design/youtube/kodekloud/01_SystemDesignInterviewPrepForBeginners.md#where-it-lives-the-front-door) | the counter lives in the gateway: a doomed request dies at the front door, not after travelling half the system |
-| Docker orchestration → [243](python_tut_2026/05_python_genai/13_udemy_learn/01_full_stack_generative_and_agentic_ai_with_python/06_docker/243_introToDockerOrchestrationAndWhyItsCrucialForProduction.md) | the thing in front of all the containers that the outside world actually talks to |
+| Docker orchestration → [243](10_python_tut_2026/05_python_genai/13_udemy_learn/01_full_stack_generative_and_agentic_ai_with_python/06_docker/243_introToDockerOrchestrationAndWhyItsCrucialForProduction.md) | the thing in front of all the containers that the outside world actually talks to |
 
 ### Gotchas
 

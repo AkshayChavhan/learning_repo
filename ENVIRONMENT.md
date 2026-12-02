@@ -55,7 +55,7 @@ Useful flags: `--dry-run` (show, write nothing), `--force` (overwrite existing).
 
 ## Where each `.env` lives
 
-All paths are under `python_tut_2026/05_python_genai/`.
+All paths are under `10_python_tut_2026/05_python_genai/`.
 
 | Project | `.env` contents | Loads via |
 |---|---|---|
@@ -65,9 +65,8 @@ All paths are under `python_tut_2026/05_python_genai/`.
 | `07_sending_media_to_llm/` | `OPENAI_API_KEY` | `load_dotenv()` |
 | `08_lang_graph/` | `OPENAI_API_KEY` | `load_dotenv()` |
 | `09_langgraph_checkpoints/` | `OPENAI_API_KEY` | `load_dotenv()` |
-| `10_LANGCHAIN_BASIC2EXPERT/02_handOnWork/` | `OPENAI_API_KEY`, `GOOGLE_API_KEY`, `ANTHROPIC_API_KEY`, `GROQ_API_KEY` | `load_dotenv()` |
+| `11_LANGCHAIN_BASIC2EXPERT/02_handOnWork/` | `OPENAI_API_KEY`, `GOOGLE_API_KEY`, `ANTHROPIC_API_KEY`, `GROQ_API_KEY` | `load_dotenv()` |
 | `04_build_Ai_Agent_agentic_workflow/` | *none* | defaults in code |
-| `11_RAG_BASICS/02/` | *none yet* | local loaders only — needed once the notebook reaches embeddings |
 
 Projects `02_local_LLM_Deployment` and `03_run_LLM_via_hugging_face` run fully
 local (Ollama / HuggingFace) and need no key. `02_hf_transformer` needs

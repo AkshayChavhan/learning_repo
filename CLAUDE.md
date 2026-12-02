@@ -62,8 +62,10 @@ Teaching style:
   user confirmed they understand it?* If not, don't write.
 - One note file **per topic**.
 - Location per language:
-  - JavaScript → `javascript_tut_2026/notes_javascript/`
-  - Python → `python_tut_2026/notes_python/`
+  - JavaScript → `02_javascript_tut_2026/notes_javascript/`
+  - Node.js → `03_node_tut_2026/notes/` (runnable demos in `03_node_tut_2026/implementation/tutNN_<topic>/`)
+  - Redux → `06_redux/notes/`
+  - Python → `10_python_tut_2026/03_notes_python/`
 - **File naming:** `tutNN_<topic_snake_case>.md`
   - `NN` = two-digit tutorial number matching the topic's position in `plan.md`.
   - Examples: `tut01_variables.md`, `tut18_closures.md`, `tut35_polyfills.md`
@@ -113,7 +115,7 @@ Teaching style:
 
 ## 4. Plan / Progress Tracking
 
-- Each language has a `plan.md` (e.g. `javascript_tut_2026/plan.md`) — the master topic list.
+- Each language has a `plan.md` (e.g. `02_javascript_tut_2026/plan.md`) — the master topic list.
 - Topics use checkboxes: `- [ ]` = pending, `- [x]` = done.
 - **Mark a topic `- [x]` only after**: the user confirmed understanding **and** the note file
   was written **and** confirmed.
@@ -191,8 +193,12 @@ tut35: JavaScript polyfills — bind, debounce, Promise.all, deep clone, curry
 
 ## 7. Repo Conventions (reference)
 
-- Languages live in `<lang>_tut_2026/` (e.g. `python_tut_2026/`, `javascript_tut_2026/`).
-- Code examples: `<lang>_tut_2026/<lang>_basics/` (Python uses `python_basics/`).
-- Notes: `<lang>_tut_2026/notes_<lang>/`.
-- Master plan: `<lang>_tut_2026/plan.md`.
+- Top-level folders are numbered in learning order: `NN_<topic>/` —
+  `00_overview`, `01_html_css_tut_2026`, `02_javascript_tut_2026`, `03_node_tut_2026`,
+  `04_react_tut_2026`, `05_next_tut_2026`, `06_redux`, `07_setup`, `08_database`,
+  `09_docker_tut_2026`, `10_python_tut_2026`.
+- Code examples: `03_node_tut_2026/implementation/tutNN_<topic>/`,
+  `10_python_tut_2026/02_python_basics/`.
+- Notes: `<folder>/notes/` (JS: `notes_javascript/`, Python: `03_notes_python/`).
+- Master plan: `<folder>/plan.md` (JS, Node, Redux).
 - One topic = one note file = (usually) one commit.
