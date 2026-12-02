@@ -45,10 +45,10 @@ and running TypeScript directly. Use the current **LTS** version.
 - [x] Blocking the event loop & how to avoid it
 
 ### 6. Async Patterns (tut06)
-- [ ] Callbacks (error-first) → Promises → `async/await`
-- [ ] `util.promisify`, `Promise.all` / `allSettled` / `race`
-- [ ] `AbortController` & timeouts
-- [ ] Error handling in async code
+- [x] Callbacks (error-first) → Promises → `async/await`
+- [x] `util.promisify`, `Promise.all` / `allSettled` / `race`
+- [x] `AbortController` & timeouts
+- [x] Error handling in async code
 
 ### 7. File System & Path (tut07)
 - [ ] `fs/promises`: read, write, append, mkdir, readdir, stat, rm
