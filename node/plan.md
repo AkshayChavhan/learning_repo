@@ -30,9 +30,9 @@ and running TypeScript directly. Use the current **LTS** version.
 - [x] Module caching, `require(esm)`, dynamic `import()`
 
 ### 4. Globals & `process` (tut04)
-- [ ] `globalThis`, `process`, `console`, timers
-- [ ] `process.env`, `process.argv`, `process.exit()` & exit codes
-- [ ] `process.on('uncaughtException' | 'unhandledRejection' | 'SIGINT')`
+- [x] `globalThis`, `process`, `console`, timers
+- [x] `process.env`, `process.argv`, `process.exit()` & exit codes
+- [x] `process.on('uncaughtException' | 'unhandledRejection' | 'SIGINT')`
 
 ---
 
