@@ -39,10 +39,10 @@ and running TypeScript directly. Use the current **LTS** version.
 ## 🟡 PART 2 — CORE NODE
 
 ### 5. Event Loop In Depth (tut05)
-- [ ] Phases: timers → pending → poll → check → close
-- [ ] `process.nextTick` vs Promise microtasks vs `setImmediate` vs `setTimeout`
-- [ ] libuv thread pool (fs, crypto, dns, zlib)
-- [ ] Blocking the event loop & how to avoid it
+- [x] Phases: timers → pending → poll → check → close
+- [x] `process.nextTick` vs Promise microtasks vs `setImmediate` vs `setTimeout`
+- [x] libuv thread pool (fs, crypto, dns, zlib)
+- [x] Blocking the event loop & how to avoid it
 
 ### 6. Async Patterns (tut06)
 - [ ] Callbacks (error-first) → Promises → `async/await`
