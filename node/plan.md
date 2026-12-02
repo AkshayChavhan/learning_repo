@@ -66,9 +66,9 @@ and running TypeScript directly. Use the current **LTS** version.
 - [x] Creating, encoding (`utf8`, `base64`, `hex`), slicing
 
 ### 10. Streams (tut10)
-- [ ] Readable, Writable, Duplex, Transform
-- [ ] `pipeline()` & backpressure
-- [ ] Streaming big files vs reading them whole
+- [x] Readable, Writable, Duplex, Transform
+- [x] `pipeline()` & backpressure
+- [x] Streaming big files vs reading them whole
 
 ### 11. The `http` Module (tut11)
 - [ ] Raw HTTP server: `req`, `res`, status codes, headers
