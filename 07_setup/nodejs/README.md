@@ -88,6 +88,42 @@ GET /api/hello → {"message":"hello"}
 
 > ⚠️ **Avoid port 5000 on macOS.** AirPlay Receiver already uses it, so `localhost:5000` answers `403 Forbidden (AirTunes)` instead of your API.
 
+## Optional: CORS (let a browser frontend call the API)
+
+CORS is a **browser-only** rule. A page on one origin (e.g. `http://localhost:5173`) can't read responses from another origin (`http://localhost:4000`) unless the API allows it.
+
+| Who calls the API | Need CORS? |
+|---|---|
+| `curl`, Postman, another server | ❌ No |
+| Browser page on the **same** origin, or through a dev proxy | ❌ No |
+| Browser page on a **different** origin (port or domain) | ✅ Yes |
+
+```bash
+npm install cors
+```
+
+```js
+// src/index.js
+import express from "express";
+import cors from "cors";
+
+const app = express();
+
+// CORS: only these browser origins may call the API (comma-separated in .env)
+const allowedOrigins = (process.env.CORS_ORIGIN || "http://localhost:5173").split(",");
+app.use(cors({ origin: allowedOrigins }));
+
+app.use(express.json());
+```
+
+| Option | Use |
+|---|---|
+| `cors()` (no options) | Allows **every** origin (`*`). OK for a public API with no cookies |
+| `cors({ origin: [list] })` | ✅ The usual choice: only your own frontends |
+| `credentials: true` | Needed to send cookies / auth headers. **Can't** be combined with `*` |
+
+> Put `app.use(cors(...))` **before** your routes, so it also answers the browser's `OPTIONS` preflight request.
+
 ## Optional: environment variables
 
 ```bash
@@ -96,6 +132,7 @@ touch .env
 
 ```text
 PORT=4000
+CORS_ORIGIN=http://localhost:5173
 ```
 
 ```json
@@ -103,6 +140,7 @@ PORT=4000
 ```
 
 > `--env-file` is built into Node 20.6+, so you don't need the `dotenv` package. Read values with `process.env.PORT`.
+> For several frontends, separate them with commas: `CORS_ORIGIN=http://localhost:5173,https://myapp.com`.
 
 ## `.gitignore`
 
